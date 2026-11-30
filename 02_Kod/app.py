@@ -127,6 +127,13 @@ df["fark"] = df["onerilen_katsayi"] - df["mevcut_katsayi"]
 
 # ---------------- Arayüz ----------------
 st.title("Deprem Verisiyle Sigorta Risk Segmentasyonu")
+st.subheader("Genel Risk Özeti")
+
+c1, c2, c3 = st.columns(3)
+
+c1.metric("Toplam İl", df[IL].nunique())
+c2.metric("Yüksek Riskli İl", df[df["risk_1_5"] >= 4][IL].nunique())
+c3.metric("Ortalama Risk Skoru", f'{df["risk_1_5"].mean():.2f}')
 st.warning(
     "Bu uygulama deprem tahmini yapmaz. Geçmiş sismik aktiviteye dayalı bir risk "
     "segmentasyonu sunar; gelecekte deprem olup olmayacağını söylemez."
