@@ -1,3 +1,82 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+import os
+
+import glob
+import json
+import unicodedata
+import plotly.express as px
+
+st.set_page_config(
+    page_title="Deprem Sigorta Risk Analizi",
+    layout="wide"
+)
+
+def norm(x):
+    x = str(x).strip().lower()
+    x = x.replace("ı", "i")
+    x = unicodedata.normalize("NFKD", x)
+    return "".join(c for c in x if not unicodedata.combining(c))
+
+def sutun_bul(veri, adaylar):
+    for sutun in veri.columns:
+        if any(norm(a) in norm(sutun) for a in adaylar):
+            return sutun
+    return None
+
+@st.cache_data
+def veri_oku(yol):
+    return pd.read_csv(yol, low_memory=False)
+
+st.sidebar.header("Veri dosyaları")
+
+risk_yollari = [
+    "01_Veri/il_risk_skorlari.csv",
+    "../01_Veri/il_risk_skorlari.csv"
+]
+
+risk_yolu = next(
+    (p for p in risk_yollari if os.path.exists(p)),
+    None
+)
+
+if risk_yolu is None:
+    st.error("il_risk_skorlari.csv bulunamadı.")
+    st.stop()
+
+df = veri_oku(risk_yolu)
+
+deprem_yollari = [
+    "01_Veri/deprem_temiz.csv",
+    "../01_Veri/deprem_temiz.csv"
+]
+
+deprem_yolu = next(
+    (p for p in deprem_yollari if os.path.exists(p)),
+    None
+)
+
+deprem = veri_oku(deprem_yolu) if deprem_yolu else None
+
+def sec(veri, baslik, adaylar, opsiyonel=False):
+    kolonlar = list(veri.columns)
+    bulunan = sutun_bul(veri, adaylar)
+    secenekler = (["Yok"] + kolonlar) if opsiyonel else kolonlar
+
+    varsayilan = (
+        secenekler.index(bulunan)
+        if bulunan in secenekler
+        else 0
+    )
+
+    secilen = st.sidebar.selectbox(
+        baslik,
+        secenekler,
+        index=varsayilan
+    )
+
+    return None if secilen == "Yok" else secilen
 st.sidebar.caption("Otomatik bulundu. Yanlışsa buradan değiştirin.")
 IL = sec(df, "İl sütunu", ["il", "province", "sehir"])
 SKOR = sec(df, "Risk skoru / segment (1-5)", ["risk_skoru"], True)
