@@ -1,67 +1,3 @@
-import os
-import glob
-import json
-import pandas as pd
-import streamlit as st
-import plotly.express as px
-
-st.set_page_config(page_title="G07 Deprem Risk Segmentasyonu", layout="wide")
-
-DUZ = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
-
-
-def norm(s):
-    return str(s).translate(DUZ).lower()
-
-
-def yol_bul(dosya):
-    for klasor in [".", "01_Veri", "../01_Veri", "data"]:
-        p = os.path.join(klasor, dosya)
-        if os.path.exists(p):
-            return p
-    return None
-
-
-@st.cache_data
-def oku(dosya):
-    p = yol_bul(dosya)
-    return pd.read_csv(p) if p else None
-
-
-def sutun_bul(df, adaylar):
-    for c in df.columns:
-        if any(a in norm(c) for a in adaylar):
-            return c
-    return None
-
-
-def sec(df, etiket, adaylar, sayisal=False):
-    secenekler = [None] + [
-        c for c in df.columns if (not sayisal or pd.api.types.is_numeric_dtype(df[c]))
-    ]
-    varsayilan = sutun_bul(df, adaylar)
-    idx = secenekler.index(varsayilan) if varsayilan in secenekler else 0
-    return st.sidebar.selectbox(etiket, secenekler, index=idx)
-
-
-# ---------------- Veri ----------------
-risk = oku("il_risk_skorlari.csv")
-ozellik = oku("il_ozellikleri_nufus.csv")
-deprem = oku("deprem_temiz.csv")
-
-if risk is None:
-    st.error("il_risk_skorlari.csv bulunamadı. app.py ile aynı klasöre veya 01_Veri klasörüne koyun.")
-    st.stop()
-
-df = risk.copy()
-if ozellik is not None:
-    il_r = sutun_bul(risk, ["il", "province", "sehir"])
-    il_o = sutun_bul(ozellik, ["il", "province", "sehir"])
-    if il_r and il_o:
-        ek = ozellik[[c for c in ozellik.columns if c == il_o or c not in risk.columns]]
-        df = risk.merge(ek, left_on=il_r, right_on=il_o, how="left", suffixes=("", "_oz"))
-
-st.sidebar.header("Sütun eşleştirme")
 st.sidebar.caption("Otomatik bulundu. Yanlışsa buradan değiştirin.")
 IL = sec(df, "İl sütunu", ["il", "province", "sehir"])
 SKOR = sec(df, "Risk skoru / segment (1-5)", ["risk_skoru"], True)
@@ -162,7 +98,7 @@ with t2:
     if NUFUS: c3.metric("Nüfus", f"{satir[NUFUS]:,.0f}")
     st.write("Tüm özellikler")
     st.dataframe(satir.drop(["fark"]).astype(str).to_frame("değer"))
-        if deprem is not None and "place" in deprem.columns:
+    if deprem is not None and "place" in deprem.columns:
         gecmis = deprem[deprem["place"].astype(str).map(norm).str.contains(norm(il), na=False)]
         st.write("Yer bilgisinde ilin adı geçen en büyük 20 deprem (yaklaşık eşleştirme)")
         st.dataframe(gecmis.sort_values("mag", ascending=False).head(20))
