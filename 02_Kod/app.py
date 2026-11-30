@@ -144,10 +144,10 @@ with t1:
             min_m = st.slider("Minimum büyüklük", 2.5, 7.0, 4.0, 0.1)
             d = deprem[deprem[mg] >= min_m] if mg else deprem
             d = d.sample(min(len(d), 6000), random_state=1)
-            fig = px.scatter_mapbox(
+            fig = px.scatter_map(
                 d, lat=la, lon=lo, color=mg, size=mg if mg else None,
                 color_continuous_scale="YlOrRd", zoom=4.5, height=550,
-                center={"lat": 39, "lon": 35}, mapbox_style="open-street-map",
+                center={"lat": 39, "lon": 35}, map_style="open-street-map",
             )
             st.plotly_chart(fig, use_container_width=True)
     gj = next(iter(glob.glob("*.geojson") + glob.glob("01_Veri/*.geojson") + glob.glob("../01_Veri/*.geojson")), None)
