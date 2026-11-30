@@ -13,6 +13,64 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #0B1220, #172B45);
+    color: #F8FAFC;
+}
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1250px;
+}
+h1, h2, h3 {
+    color: #F8FAFC !important;
+    font-weight: 700 !important;
+}
+h1 {
+    border-left: 5px solid #38BDF8;
+    padding-left: 18px;
+}
+[data-testid="stSidebar"] {
+    background: #111D30;
+    border-right: 1px solid #334155;
+}
+[data-testid="stMetric"] {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+[data-testid="stMetricValue"] {
+    color: #38BDF8;
+    font-weight: 700;
+}
+.stTabs [data-baseweb="tab-list"] {
+    gap: 12px;
+}
+.stTabs [data-baseweb="tab"] {
+    background: #1E293B;
+    border-radius: 10px;
+    padding: 12px 18px;
+}
+.stTabs [aria-selected="true"] {
+    background: #075985;
+    color: white;
+}
+.stButton > button {
+    background: #0284C7;
+    color: white;
+    border-radius: 10px;
+    border: none;
+}
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+</style>
+""", unsafe_allow_html=True)
 def norm(x):
     x = str(x).strip().lower()
     x = x.replace("ı", "i")
