@@ -358,7 +358,7 @@ with t1:
             d = deprem[deprem[mg] >= min_m] if mg else deprem
             d = d.sample(min(len(d), 6000), random_state=1)
             fig = px.scatter_map(
-    D,
+    d,
     lat=la,
     lon=lo,
     color=mg,
