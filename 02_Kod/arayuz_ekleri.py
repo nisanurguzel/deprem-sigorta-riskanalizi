@@ -494,14 +494,14 @@ def il_listesi(df, il):
     return sorted(df[il].dropna().astype(str).str.strip().unique(), key=_tr_anahtar)
 
 
-def sidebar_il_secimi(df, il, anahtar="sec_il_detay"):
+def sidebar_il_secimi(df, il, anahtar="sec_il_detay", kap=None):
     """
     Sol panele 'İl seç' listesi koyar; tıklayınca tüm iller (81) alfabetik gelir,
     yazarak da aranabilir. Seçilen ili döndürür; seçim yoksa None.
     """
     iller = il_listesi(df, il)
     imza = abs(hash(tuple(iller))) % 10_000
-    sb = st.sidebar
+    sb = kap if kap is not None else st.sidebar
     sb.markdown("### İl seç")
     secim = sb.selectbox(f"İl ({len(iller)})", [SEC_YOK] + iller, key=f"{anahtar}_{imza}",
                          help="Bir il seçince ana sayfada o ilin deprem geçmişi, şiddet dağılımı, "
