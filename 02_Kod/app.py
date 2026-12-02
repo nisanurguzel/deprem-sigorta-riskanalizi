@@ -88,7 +88,13 @@ def veri_oku(yol):
     return pd.read_csv(yol, low_memory=False)
 
 st.sidebar.header("Veri dosyaları")
-
+risk_yollari = [
+    "01_Veri/il_risk_skorlari.csv",
+    "../01_Veri/il_risk_skorlari.csv",
+    "il_risk_skorlari.csv",
+    "01_Veri/il_risk_skorlari.csv.csv",
+    "01il_risk_skorlari.csv",
+]
 from pathlib import Path
 
 proje_klasoru = Path(__file__).resolve().parent.parent
