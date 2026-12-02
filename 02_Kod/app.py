@@ -151,9 +151,12 @@ if df is None:
 
 st.sidebar.caption(f"Otomatik bulundu: **{il_ad}**" + (f" · **{ev_ad}**" if ev is not None else " · deprem kaydı yok"))
 
+# İl listesi sol panelin en üstünde görünsün diye yeri şimdiden ayrılır, aşağıda doldurulur
+il_kutusu = st.sidebar.container()
+
 # Sütun seçimi, il seçimi ve prim varsayımı (hepsi arayuz_ekleri.py içinde)
 il_col, risk_col, nufus_col, deprem_col, mag_col, mevcut_katsayi = ek.sidebar_sutun_secimi(df)
-secilen_il = ek.sidebar_il_secimi(df, il_col)
+secilen_il = ek.sidebar_il_secimi(df, il_col, kap=il_kutusu)
 
 if not ek.sutunlari_dogrula(df, il_col, risk_col, nufus_col, deprem_col, mag_col):
     st.stop()
@@ -172,6 +175,11 @@ c3.metric("Ortalama Risk Skoru", f"{df[risk_col].mean():.2f}")
 
 st.warning("Bu uygulama deprem tahmini yapmaz. Geçmiş sismik aktiviteye dayalı bir risk segmentasyonu sunar; "
            "gelecekte deprem olup olmayacağını söylemez.")
+
+# Seçilen ilin deprem bilgileri: seçim yapılınca sekmelerin hemen üstünde açılır
+ek.il_detay_paneli(df, secilen_il, il_col, risk_col, nufus_col, deprem_col, mag_col,
+                   mevcut_katsayi, olaylar=ev)
+st.divider()
 
 tab1, tab2, tab3, tab4 = st.tabs(["Harita", "İl risk profili", "Prim hesaplayıcı", "Mevcut vs önerilen prim"])
 
@@ -228,8 +236,15 @@ with tab1:
 # İl risk profili
 # ---------------------------------------------------------------------------
 with tab2:
-    ek.il_detay_paneli(df, secilen_il, il_col, risk_col, nufus_col, deprem_col, mag_col,
-                       mevcut_katsayi, olaylar=ev)
+    ek.bilgi_kutusu("Bu sekmede 81 ilin risk tablosu var. Bir ilin deprem geçmişini, şiddetini ve prim önerisini "
+                    "görmek için soldaki **İl seç** listesini kullanın; ayrıntılar sayfanın üstünde açılır.")
+    tablo = df[[il_col, risk_col, deprem_col, mag_col, nufus_col]].copy()
+    tablo.columns = ["İl", "Risk skoru", "Deprem sayısı", "Maks. büyüklük", "Nüfus"]
+    tablo.insert(1, "Segment", ek.segmente_cevir(df[risk_col]).to_numpy())
+    tablo = tablo.sort_values(["Risk skoru", "Deprem sayısı"], ascending=False)
+    st.dataframe(tablo, hide_index=True, use_container_width=True)
+    st.download_button("⬇️ İl risk tablosunu CSV indir", tablo.to_csv(index=False).encode("utf-8-sig"),
+                       "il_risk_tablosu.csv", "text/csv")
     if ev is not None and _bul(ev, IL_AD) and _bul(ev, MAG_AD):
         with st.expander("🔎 Özgün soru: b-değeri iller arasında farklı mı?"):
             ek.b_degeri_karsilastirma(ev, _bul(ev, IL_AD), _bul(ev, MAG_AD))
