@@ -156,7 +156,10 @@ il_kutusu = st.sidebar.container()
 
 # Sütun seçimi, il seçimi ve prim varsayımı (hepsi arayuz_ekleri.py içinde)
 il_col, risk_col, nufus_col, deprem_col, mag_col, mevcut_katsayi = ek.sidebar_sutun_secimi(df)
-secilen_il = ek.sidebar_il_secimi(df, il_col, kap=il_kutusu)
+try:
+    secilen_il = ek.sidebar_il_secimi(df, il_col, kap=il_kutusu)
+except TypeError:   # arayuz_ekleri.py eski sürümse (kap parametresi yok) yine de çalışsın
+    secilen_il = ek.sidebar_il_secimi(df, il_col)
 
 if not ek.sutunlari_dogrula(df, il_col, risk_col, nufus_col, deprem_col, mag_col):
     st.stop()
