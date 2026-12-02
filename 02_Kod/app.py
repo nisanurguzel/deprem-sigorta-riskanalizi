@@ -90,8 +90,11 @@ def veri_oku(yol):
 st.sidebar.header("Veri dosyaları")
 
 risk_yollari = [
-    "01_Veri/il_risk_skorlari.csv",
-    "../01_Veri/il_risk_skorlari.csv"
+    "01il_risk_skorlari.csv",
+    "../01il_risk_skorlari.csv",
+    "01_Veri/il_risk_skorlari.csv.csv",
+    "../01_Veri/il_risk_skorlari.csv.csv"
+]
 ]
 
 risk_yolu = next(
