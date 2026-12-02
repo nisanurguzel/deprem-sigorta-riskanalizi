@@ -78,7 +78,7 @@ st.markdown("""
     color: #0F172A !important;
 }
 
-<style>
+
 .stApp {
     background: linear-gradient(135deg, #0B1220, #172B45);
     color: #F8FAFC;
@@ -133,6 +133,79 @@ h1 {
     border-radius: 12px;
     overflow: hidden;
 }
+
+/* ANA PANEL */
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #081321 0%,
+        #10243B 55%,
+        #12354B 100%
+    ) !important;
+    color: #F1F5F9 !important;
+}
+
+/* ANA BASLIKLAR */
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #F8FAFC !important;
+}
+
+.stApp h1 {
+    border-left: 5px solid #22D3EE;
+    padding-left: 18px;
+    font-size: 2.3rem;
+}
+
+/* BILGI KARTLARI */
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg, #1E344C, #13263C
+    ) !important;
+    border: 1px solid #286078 !important;
+    border-radius: 16px !important;
+    padding: 22px !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #CBD5E1 !important;
+    font-size: 15px !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #22D3EE !important;
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+}
+
+/* SEKMELER */
+.stTabs [data-baseweb="tab"] {
+    background: #1E344C !important;
+    color: #E2E8F0 !important;
+    border-radius: 9px 9px 0 0;
+    padding: 12px 18px;
+}
+
+.stTabs [aria-selected="true"] {
+    background: #087E9B !important;
+    color: #FFFFFF !important;
+}
+
+/* SOL MENU */
+[data-testid="stSidebar"] {
+    background: #0C1C2E !important;
+    border-right: 1px solid #286078;
+}
+
+/* GRAFIK ALANLARI */
+[data-testid="stPlotlyChart"] {
+    border: 1px solid #286078;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
 </style>
 """, unsafe_allow_html=True)
 def norm(x):
