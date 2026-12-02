@@ -14,6 +14,53 @@ st.set_page_config(
 )
 
 st.markdown("""
+
+/* Genel metinler */
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li {
+    color: #F1F5F9;
+}
+
+/* Sol menü yazıları */
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span {
+    color: #F8FAFC;
+}
+
+/* Risk kartlarının başlıkları */
+[data-testid="stMetricLabel"] p {
+    color: #CBD5E1 !important;
+}
+
+/* Sekme başlıkları */
+.stTabs [data-baseweb="tab"] {
+    color: #E2E8F0 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #FFFFFF !important;
+}
+
+/* Kaydırıcı ve açıklama yazıları */
+[data-testid="stSlider"] label,
+[data-testid="stCaptionContainer"] p {
+    color: #CBD5E1 !important;
+}
+
+/* Açılır menülerin seçili metinleri */
+[data-baseweb="select"] *,
+[data-baseweb="popover"] * {
+    color: #0F172A;
+}
+
+/* Sayısal giriş alanları */
+[data-testid="stNumberInput"] input {
+    color: #0F172A !important;
+}
+
 <style>
 .stApp {
     background: linear-gradient(135deg, #0B1220, #172B45);
