@@ -14,6 +14,7 @@ st.set_page_config(
 )
 
 st.markdown("""
+<style>
 
 /* Genel metinler */
 .stApp p,
