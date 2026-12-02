@@ -16,6 +16,22 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+.stApp {
+    background: linear-gradient(135deg, #0B1220, #172B45) !important;
+    color: #F8FAFC !important;
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #334155 !important;
+}
+
+
 /* Genel metinler */
 .stApp p,
 .stApp label,
