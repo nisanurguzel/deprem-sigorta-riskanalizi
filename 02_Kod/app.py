@@ -390,9 +390,33 @@ with t1:
             st.plotly_chart(fig2, use_container_width=True)
     else:
         st.caption("İl bazlı renkli harita için bir .geojson dosyasını app.py'nin yanına koyun.")
-        fig3 = px.bar(df.sort_values("risk_1_5", ascending=False).head(30), x=IL, y="risk_1_5",
-                      color="risk_1_5", color_continuous_scale="YlOrRd", title="En yüksek riskli 30 il")
-        st.plotly_chart(fig3, use_container_width=True)
+        fig3 = px.bar(
+    df.sort_values("risk_1_5", ascending=False).head(30),
+    x=IL,
+    y="risk_1_5",
+    color="risk_1_5",
+    color_continuous_scale=[
+        [0.0, "#22D3EE"],
+        [0.5, "#FACC15"],
+        [1.0, "#F43F5E"]
+    ],
+    range_color=(1, 5),
+    title="En Yüksek Riskli 30 İl",
+    labels={"risk_1_5": "Risk Seviyesi"}
+)
+
+fig3.update_layout(
+    template="plotly_dark",
+    paper_bgcolor="#112238",
+    plot_bgcolor="#112238",
+    font=dict(color="#F8FAFC"),
+    title_font_size=22,
+    xaxis_tickangle=-45,
+    coloraxis_colorbar=dict(title="Risk"),
+    margin=dict(l=20, r=20, t=65, b=80)
+)
+
+st.plotly_chart(fig3, use_container_width=True)
 
 with t2:
     il = st.selectbox("İl seçin", sorted(df[IL].astype(str).unique()))
