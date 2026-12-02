@@ -20,9 +20,25 @@ st.set_page_config(page_title="Deprem Risk Segmentasyonu", page_icon="🌍", lay
 st.markdown(
     """
     <style>
+    /* Zemin */
     .stApp {background: linear-gradient(160deg, #0b1424 0%, #15233d 100%);}
     [data-testid="stHeader"] {background: transparent;}
     [data-testid="stSidebar"] {background: #0f1a2e;}
+
+    /* Koyu zemin üzerinde okunur (açık renk) yazılar */
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+    .stApp [data-testid="stHeading"] * {color: #ffffff !important;}
+    .stApp label, .stApp [data-testid="stWidgetLabel"] *,
+    .stApp [data-testid="stCaptionContainer"] *,
+    .stApp [data-testid="stMetricLabel"] *, .stApp [data-testid="stMetricValue"] *,
+    .stApp [data-testid="stExpander"] summary *,
+    .stApp [data-testid^="stSliderTickBar"], .stApp [data-testid="stTickBarMin"],
+    .stApp [data-testid="stTickBarMax"] {color: #e8edf7 !important;}
+    .stApp [data-testid="stMarkdownContainer"]:not([data-testid="stAlert"] *) * {color: #e8edf7 !important;}
+    .stApp .stTabs [data-baseweb="tab"] p {color: #cfd8e8 !important;}
+    .stApp .stTabs [aria-selected="true"] p {color: #ff7b7b !important;}
+
+    /* Kartlar ve başlık */
     h1 {border-left: 6px solid #4aa8ff; padding-left: 12px;}
     [data-testid="stMetric"] {background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
                               border-radius: 14px; padding: 14px 18px;}
