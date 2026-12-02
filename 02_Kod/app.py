@@ -241,6 +241,25 @@ with tab1:
 with tab2:
     ek.bilgi_kutusu("Bu sekmede 81 ilin risk tablosu var. Bir ilin deprem geçmişini, şiddetini ve prim önerisini "
                     "görmek için soldaki **İl seç** listesini kullanın; ayrıntılar sayfanın üstünde açılır.")
+    st.subheader(f"📍 {secilen_il} - Veri Segmentasyonu")
+
+    secilen_veri = df[
+        df[il_col].astype(str).str.strip() == str(secilen_il).strip()
+    ]
+
+    if not secilen_veri.empty:
+        st.dataframe(
+            secilen_veri[
+                [il_col, risk_col, deprem_col, mag_col, nufus_col]
+            ],
+            hide_index=True,
+            use_container_width=True
+        )
+    else:
+        st.warning("Seçilen ilin verileri bulunamadı.")
+
+    st.divider()
+    st.subheader("81 İlin Risk Karşılaştırması") 
     tablo = df[[il_col, risk_col, deprem_col, mag_col, nufus_col]].copy()
     tablo.columns = ["İl", "Risk skoru", "Deprem sayısı", "Maks. büyüklük", "Nüfus"]
     tablo.insert(1, "Segment", ek.segmente_cevir(df[risk_col]).to_numpy())
