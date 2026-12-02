@@ -358,10 +358,23 @@ with t1:
             d = deprem[deprem[mg] >= min_m] if mg else deprem
             d = d.sample(min(len(d), 6000), random_state=1)
             fig = px.scatter_map(
-                d, lat=la, lon=lo, color=mg, size=mg if mg else None,
-                color_continuous_scale="YlOrRd", zoom=4.5, height=550,
-                center={"lat": 39, "lon": 35}, map_style="open-street-map",
-            )
+    D,
+    lat=la,
+    lon=lo,
+    color=mg,
+    size=mg if mg else None,
+    color_continuous_scale=[
+        [0.0, "#22D3EE"],
+        [0.5, "#FACC15"],
+        [1.0, "#F43F5E"]
+    ],
+    zoom=4.5,
+    height=600,
+    center={"lat": 39, "lon": 35},
+    map_style="carto-darkmatter",
+    opacity=0.8,
+    hover_data={mg: True} if mg else None
+)
             st.plotly_chart(fig, use_container_width=True)
     gj = next(iter(glob.glob("*.geojson") + glob.glob("01_Veri/*.geojson") + glob.glob("../01_Veri/*.geojson")), None)
     if gj:
