@@ -89,12 +89,15 @@ def veri_oku(yol):
 
 st.sidebar.header("Veri dosyaları")
 
+from pathlib import Path
+
+proje_klasoru = Path(__file__).resolve().parent.parent
+
 risk_yollari = [
-    "01il_risk_skorlari.csv",
-    "../01il_risk_skorlari.csv",
-    "01_Veri/il_risk_skorlari.csv.csv",
-    "../01_Veri/il_risk_skorlari.csv.csv"
+    str(p) for p in proje_klasoru.rglob("*.csv")
+    if "risk_skorlari" in p.name
 ]
+
 
 risk_yolu = next(
     (p for p in risk_yollari if os.path.exists(p)),
