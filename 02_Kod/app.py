@@ -95,7 +95,6 @@ risk_yollari = [
     "01_Veri/il_risk_skorlari.csv.csv",
     "../01_Veri/il_risk_skorlari.csv.csv"
 ]
-]
 
 risk_yolu = next(
     (p for p in risk_yollari if os.path.exists(p)),
